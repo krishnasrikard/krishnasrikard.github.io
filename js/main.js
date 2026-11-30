@@ -3,8 +3,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// --- Theme toggle ---
-	const THEMES = ['dark', 'slate', 'contrast'];
-	const NAMES = { dark: 'Dark, blue and gold', slate: 'Slate, blue and gold', contrast: 'Light and dark, blue and gold' };
+	const THEMES = ['dark', 'ghost', 'lime'];
+	const LIGHT = ['ghost'];
+	const NAMES = { dark: "Black, blue and gold", ghost: "Ghost white, cool gray and freezing blue", lime: "Black, white and lime" };
 	const toggle = document.getElementById('theme-toggle');
 	const nextTheme = () => THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length];
 	const label = () => {
@@ -13,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 	toggle.addEventListener('click', () => {
 		root.dataset.theme = nextTheme();
+		root.dataset.tone = LIGHT.includes(root.dataset.theme) ? 'light' : 'dark';
 		try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
 		label();
 	});

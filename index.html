@@ -1,12 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-tone="dark">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Krishna Srikar Durbha</title>
 	<meta name="author" content="Krishna Srikar Durbha">
 	<meta name="description" content="Krishna Srikar Durbha - Ph.D. student at UT Austin. Research in generative modeling, multimodal LLMs, representation learning, and perceptual quality assessment.">
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+	<meta name="theme-color" content="#0b0b0d">
+	<link rel="canonical" href="https://krishnasrikard.github.io/">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0b0d%22/><text x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Lato,Trebuchet MS,Verdana,sans-serif%22 font-size=%2240%22 font-weight=%22900%22 fill=%22%23d4af37%22>K</text></svg>">
+
+	<!-- Link previews (LinkedIn, Slack, X, iMessage) -->
+	<meta property="og:type" content="profile">
+	<meta property="og:title" content="Krishna Srikar Durbha">
+	<meta property="og:description" content="Ph.D. student at UT Austin working on generative models, multimodal LLMs, representation learning and perceptual quality.">
+	<meta property="og:url" content="https://krishnasrikard.github.io/">
+	<meta property="og:image" content="https://krishnasrikard.github.io/images/Me.png">
+	<meta property="og:image:width" content="800">
+	<meta property="og:image:height" content="800">
+	<meta property="og:image:alt" content="Portrait of Krishna Srikar Durbha">
+	<meta name="twitter:card" content="summary">
+
+	<!-- Structured data for search engines -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "Krishna Srikar Durbha",
+		"url": "https://krishnasrikard.github.io/",
+		"image": "https://krishnasrikard.github.io/images/Me.png",
+		"jobTitle": "Ph.D. Student, Electrical and Computer Engineering",
+		"affiliation": { "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" },
+		"alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Hyderabad" },
+		"knowsAbout": ["Generative Modeling", "Multimodal Large Language Models", "Representation Learning", "Perceptual Quality Assessment", "Computer Vision"],
+		"sameAs": [
+			"https://scholar.google.com/citations?user=kUtZ75kAAAAJ",
+			"https://github.com/krishnasrikard",
+			"https://www.linkedin.com/in/krishna-srikar-durbha/"
+		]
+	}
+	</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
@@ -14,11 +47,16 @@
 	(function () {
 		var root = document.documentElement;
 		root.classList.add('js');
+		var THEMES = ['dark', 'ghost', 'lime'];
+		var LIGHT = ['ghost'];
+		var pick = 'dark';
 		try {
-			var saved = (localStorage.getItem('theme') || '').split('-')[0];
-			if (saved === 'light') saved = 'contrast';
-			root.setAttribute('data-theme', ['dark', 'slate', 'contrast'].indexOf(saved) > -1 ? saved : 'dark');
+			var asked = new URLSearchParams(location.search).get('theme');
+			var saved = asked || localStorage.getItem('theme') || '';
+			if (THEMES.indexOf(saved) > -1) pick = saved;
 		} catch (e) {}
+		root.setAttribute('data-theme', pick);
+		root.setAttribute('data-tone', LIGHT.indexOf(pick) > -1 ? 'light' : 'dark');
 	})();
 	</script>
 	<link rel="stylesheet" href="css/style.css">
@@ -31,7 +69,6 @@
 			<nav aria-label="Sections">
 				<ul>
 					<li><a href="#research">Research</a></li>
-					<li><a href="#publications">Publications</a></li>
 					<li><a href="#news">News</a></li>
 					<li><a href="#career">Career</a></li>
 				</ul>
@@ -63,7 +100,10 @@
 				<h1 class="name">Krishna Srikar Durbha</h1>
 				<p class="role">Ph.D. Student, Electrical &amp; Computer Engineering. Austin, Texas.</p>
 				<p class="lead">
-					I am a fourth-year Ph.D. student at the <a target="_blank" rel="noopener" href="https://live.ece.utexas.edu/">Laboratory of Image and Video Engineering</a>, <a target="_blank" rel="noopener" href="https://www.utexas.edu/">The University of Texas at Austin</a>, advised by <a target="_blank" rel="noopener" href="https://www.ece.utexas.edu/people/faculty/alan-bovik">Prof. Alan Bovik</a>. I collaborate with the <strong>Meta Video Infrastructure Team</strong> on Video Engineering and Perceptual Quality Optimization.
+					I am a fifth-year Ph.D. student at the <a target="_blank" rel="noopener" href="https://live.ece.utexas.edu/">Laboratory of Image and Video Engineering</a>, <a target="_blank" rel="noopener" href="https://www.utexas.edu/">The University of Texas at Austin</a>, advised by <a target="_blank" rel="noopener" href="https://www.ece.utexas.edu/people/faculty/alan-bovik">Prof. Alan Bovik</a>.
+				</p>
+				<p class="lead">
+					I like teaching machines to see, understand, and imagine. My current work focuses on generative vision, specifically few-step flow matching and autoregressive image generation, alongside multimodal post-training for vision-language models. Before that, I worked on perceptual quality assessment of images and videos (IQA/VQA) and representation learning.
 				</p>
 				<ul class="profile-links">
 					<li><a target="_blank" rel="noopener" href="mailto:krishna.durbha@utexas.edu"><img src="images/icons/mail.png" alt="">Email</a></li>
@@ -75,18 +115,11 @@
 			</div>
 		</section>
 
-		<!-- Research: statement, then everything (ongoing, papers, projects) filtered by category -->
+		<!-- Research: papers and projects, filtered by category -->
 		<section class="section" id="research">
 			<div class="section-head">
 				<h2>Research</h2>
 			</div>
-
-			<p class="statement">
-				My current research advances generative modeling for vision and Multimodal Large Language Models (MLLMs), investigating few-step generation frameworks, MeanFlows, and visual grounding. Building on my prior work in representation learning and perceptual quality assessment (IQA/VQA), I design and train generative and multimodal models that are semantically faithful and perceptually high-fidelity.
-			</p>
-			<p class="interests">
-				<b>Research Interests:</b> Generative Modeling, Image and Video Representation Learning, Perceptual Quality Assessment, Multimodal Large Language Models, Computer Vision, Image and Video Processing, Video Streaming Optimization.
-			</p>
 
 			<div class="tabs" id="publications" role="tablist" aria-label="Research categories">
 				<button class="tab" role="tab" id="tab-all" data-thread="all" aria-selected="true" aria-controls="work-panel">All <span class="count"></span></button>
@@ -94,37 +127,40 @@
 				<button class="tab" role="tab" id="tab-mllm" data-thread="mllm" aria-selected="false" aria-controls="work-panel" tabindex="-1">MLLMs <span class="count"></span></button>
 				<button class="tab" role="tab" id="tab-rep" data-thread="rep" aria-selected="false" aria-controls="work-panel" tabindex="-1">Representation Learning <span class="count"></span></button>
 				<button class="tab" role="tab" id="tab-pq" data-thread="pq" aria-selected="false" aria-controls="work-panel" tabindex="-1">Perceptual Quality <span class="count"></span></button>
-				<button class="tab" role="tab" id="tab-video" data-thread="video" aria-selected="false" aria-controls="work-panel" tabindex="-1">Video Streaming <span class="count"></span></button>
 				<button class="tab" role="tab" id="tab-other" data-thread="other" aria-selected="false" aria-controls="work-panel" tabindex="-1">Others <span class="count"></span></button>
 			</div>
 
 			<div class="work-panel" id="work-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
 
 			<div class="work-group" data-group>
-				<h3 class="group-title">Ongoing Research <span class="live">In Progress</span></h3>
-				<ul class="items items--cols">
-					<li class="item" data-threads="gen">
-						<h4>MeanFlows for Few-Step Generation</h4>
-						<p>Investigating MeanFlows as a framework for efficient few-step generation, training generative models that synthesize high-fidelity samples in a handful of sampling steps.</p>
-					</li>
-					<li class="item" data-threads="mllm rep">
-						<h4>Visual Grounding of Multimodal LLMs</h4>
-						<p>Studying visual grounding techniques for Multimodal Large Language Models, improving how they localize and reason over visual content to produce semantically faithful, perceptually high-fidelity outputs.</p>
-					</li>
-				</ul>
-			</div>
-
-
-
-			<div class="work-group" data-group>
-			<h3 class="group-title">Preprints &amp; Under Review <span class="n">3</span></h3>
+			<h3 class="group-title">Preprints &amp; Under Review <span class="n">6</span></h3>
 			<div class="pubs">
-				<article class="pub item" data-threads="video rep">
+				<article class="pub item" data-threads="gen">
+					<div class="pub-body">
+						<h4 class="pub-title">There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching</h4>
+						<p class="pub-authors"><b>K. S. Durbha*</b>, S. Gupta*, and A. C. Bovik</p>
+					</div>
+				</article>
+
+				<article class="pub item" data-threads="gen rep">
+					<div class="pub-body">
+						<h4 class="pub-title">Supervising the Tail: Grounded Sharpening of Late-Token Predictions for Autoregressive Generation with FlexTok</h4>
+						<p class="pub-authors">C. V. Sahukari*, <b>K. S. Durbha*</b>, P. Adhya, B. Adsumilli, and A. C. Bovik</p>
+					</div>
+				</article>
+
+				<article class="pub item" data-threads="gen mllm">
+					<div class="pub-body">
+						<h4 class="pub-title">One Source, Different Flaws: Sibling Images as Exact Supervision for VLM Artifact Localization</h4>
+						<p class="pub-authors"><b>K. S. Durbha*</b>, P. Adhya*, C. V. Sahukari, and A. C. Bovik</p>
+					</div>
+				</article>
+
+				<article class="pub item" data-threads="rep">
 					<button class="pub-fig" type="button" aria-label="Enlarge figure: A Self-Supervised Learning Framework for Video Encoding Complexity Clustering">
 						<img src="images/SSL-VEC.png" alt="" loading="lazy">
 					</button>
 					<div class="pub-body">
-						<p class="pub-venue">Under Review</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2606.29166">A Self-Supervised Learning Framework for Video Encoding Complexity Clustering</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha</b>, H. Tmar, P. H. Wu, I. Katsavounidis, and A. C. Bovik</p>
 						<p class="pub-links"><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2606.29166"><img src="images/icons/research_paper.png" alt="">Paper</a></p>
@@ -136,24 +172,22 @@
 						<img src="images/SLIDE-IQA.png" alt="" loading="lazy">
 					</button>
 					<div class="pub-body">
-						<p class="pub-venue">Under Review</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2606.29162">Spatially Localized Image Degradation Embeddings for Image Quality Assessment</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha</b>, H. Tmar, P. H. Wu, I. Katsavounidis, and A. C. Bovik</p>
 						<p class="pub-links"><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2606.29162"><img src="images/icons/research_paper.png" alt="">Paper</a></p>
 					</div>
 				</article>
 
-				<article class="pub item" data-threads="video">
+				<article class="pub item" data-threads="pq">
 					<button class="pub-fig" type="button" aria-label="Enlarge figure: Leveraging Compression to Construct Transferable Bitrate Ladders">
 						<img src="images/Leveraging-Compression-Per-Shot-Bitrate-Ladder.png" alt="" loading="lazy">
 					</button>
 					<div class="pub-body">
-						<p class="pub-venue">IEEE TIP, Under Review</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2512.12952">Leveraging Compression to Construct Transferable Bitrate Ladders</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha</b>, H. Tmar, P. H. Wu, I. Katsavounidis, and A. C. Bovik</p>
 						<p class="pub-links">
 							<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.12952"><img src="images/icons/research_paper.png" alt="">Paper</a>
-							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Leveraging-Compression-to-Construct-Transferable-Bitrate-Ladders-Working"><img src="images/icons/code.png" alt="">Code</a>
+							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Leveraging-Compression-to-Construct-Transferable-Bitrate-Ladders"><img src="images/icons/code.png" alt="">Code</a>
 						</p>
 					</div>
 				</article>
@@ -164,7 +198,7 @@
 			<div class="work-group" data-group>
 			<h3 class="group-title">Published <span class="n">4</span></h3>
 			<div class="pubs">
-				<article class="pub pub--wide item" data-threads="video" data-featured>
+				<article class="pub pub--wide item" data-threads="pq" data-featured>
 					<button class="pub-fig" type="button" aria-label="Enlarge figure: Constructing Per-Shot Bitrate Ladders using Visual Information Fidelity">
 						<img src="images/Constructing-Per-Shot-Ladders-using-VIF.png" alt="" loading="lazy">
 					</button>
@@ -172,7 +206,6 @@
 						<p class="pub-venue">IEEE TIP 2025</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695">Constructing Per-Shot Bitrate Ladders using Visual Information Fidelity</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha</b> and A. C. Bovik</p>
-						<p class="pub-full">IEEE Transactions on Image Processing, vol. 34, pp. 7093&ndash;7108, 2025</p>
 						<p class="pub-links">
 							<a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695"><img src="images/icons/research_paper.png" alt="">Paper</a>
 							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Constructing-Per-Shot-Bitrate-Ladders-using-Visual-Information-Fidelity"><img src="images/icons/code.png" alt="">Code</a>
@@ -188,7 +221,6 @@
 						<p class="pub-venue">ICCVW 2025</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2507.17240">Perceptual Classifiers: Detecting Generative Images using Perceptual Features</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha*</b>, A. K. Venkataramanan*, R. Sureddi, and A. C. Bovik</p>
-						<p class="pub-full">IEEE/CVF International Conference on Computer Vision (ICCV) Workshops, 2025</p>
 						<p class="pub-links">
 							<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.17240"><img src="images/icons/research_paper.png" alt="">Paper</a>
 							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Perceptual-Classifiers-Detecting-Generative-Images-using-Perceptual-Features"><img src="images/icons/code.png" alt="">Code</a>
@@ -196,7 +228,7 @@
 					</div>
 				</article>
 
-				<article class="pub item" data-threads="video">
+				<article class="pub item" data-threads="pq">
 					<button class="pub-fig" type="button" aria-label="Enlarge figure: Bitrate Ladder Construction Using Visual Information Fidelity">
 						<img src="images/Bitrate-Ladder-Construction-using-VIF.png" alt="" loading="lazy">
 					</button>
@@ -204,7 +236,6 @@
 						<p class="pub-venue">PCS 2024</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/10566405">Bitrate Ladder Construction Using Visual Information Fidelity</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha</b>, H. Tmar, C. Stejerean, I. Katsavounidis, and A. C. Bovik</p>
-						<p class="pub-full">Picture Coding Symposium (PCS), 2024</p>
 						<p class="pub-links">
 							<a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/10566405"><img src="images/icons/research_paper.png" alt="">Paper</a>
 							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Constructing-Per-Shot-Bitrate-Ladders-using-Visual-Information-Fidelity"><img src="images/icons/code.png" alt="">Code</a>
@@ -220,7 +251,6 @@
 						<p class="pub-venue">COMSNETS 2022</p>
 						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/9668448">AutoML Models for Wireless Signals Classification and their effectiveness against Adversarial Attacks</a></h4>
 						<p class="pub-authors"><b>K. S. Durbha</b> and S. Amuru</p>
-						<p class="pub-full">International Conference on Communication Systems and Networks (COMSNETS), 2022</p>
 						<p class="pub-links">
 							<a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/9668448"><img src="images/icons/research_paper.png" alt="">Paper</a>
 							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/AutoML-Models-for-Wireless-Signals-Classification-and-effectiveness-against-Adversarial-Attacks"><img src="images/icons/code.png" alt="">Code</a>
@@ -291,7 +321,7 @@
 				<li><time datetime="2024-05">May 2024</time><span>Skydio, Wireless Systems Intern</span></li>
 				<li><time datetime="2024-02">Feb 2024</time><span>PCS 2024 Paper Accepted</span></li>
 				<li><time datetime="2023-12">Dec 2023</time><span>Presented at VQEG Meeting</span></li>
-				<li><time datetime="2022">2022</time><span>B.Tech. Complete; Ph.D. Begins, UT Austin</span></li>
+				<li><time datetime="2022">2022</time><span>B.Tech. Complete, Ph.D. Begins at UT Austin</span></li>
 				<li><time datetime="2021">Summer 2021</time><span>Oracle, Application Development Intern</span></li>
 				<li><time datetime="2018">2018</time><span>B.Tech. Begins, IIT Hyderabad</span></li>
 			</ol>
@@ -302,7 +332,7 @@
 					<div class="job">
 						<div class="job-head"><h4>MPI Research Intern</h4><span class="when">Summer 2025</span></div>
 						<p class="org">Samsung Research America</p>
-						<p class="desc">Built a generative framework for high-resolution 4K image synthesis, scaling state-of-the-art pretrained diffusion models to 4096&times;4096 with structural refinement methods that suppress synthesis artifacts and maximize perceptual quality and spatial consistency.</p>
+						<p class="desc">Built a generative framework for high-resolution 4K image synthesis, scaling state-of-the-art pretrained diffusion models to 4096&times;4096 with structural refinement methods that suppress synthesis artifacts and maximize perceptual quality and spatial consistency. The work is patent pending.</p>
 					</div>
 					<div class="job">
 						<div class="job-head"><h4>Wireless Systems Intern</h4><span class="when">Summer 2024</span></div>

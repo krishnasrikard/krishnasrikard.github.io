@@ -1,13 +1,13 @@
 /* ========================================
    Themes (the moon button cycles them):
-     dark      near-black zinc (default)
-     slate     blue-black slate
-     contrast  soft grey page with dark bands (bar, header, News,
-               Career, footer)
-   --accent is links and controls (light blue); --accent-2 answers a
-   hover, tap or selection. Research categories carry their own
-   matplotlib colours, and section titles are metallic gold (see the
-   end of this file). Figures sit on pale plates in every theme.
+     dark      Black, blue and gold: near-black zinc, blue links, gold titles (default)
+     ghost     Ghost white, cool gray and freezing blue (light)
+     lime      Black, white and lime
+   ghost and lime are three-colour palettes: the first colour is the page, the
+   second the copy, the third the links, controls and section titles.
+   data-tone="light" marks the light ones. --accent-2 answers a hover,
+   tap or selection. Research categories keep their matplotlib colours.
+   Figures sit on pale plates in every theme.
    ======================================== */
 :root {
 	color-scheme: dark;
@@ -30,61 +30,42 @@
 	--bar-h: 3.5rem;
 }
 
-	:root[data-theme="slate"] {
-	--bg: #0d1117;
-	--raise: #141a22;
-	--raised: #1d2530;
-	--rule: #232c38;
-	--ink: #e8edf3;
-	--ink-2: #c1cad6;
-	--muted: #8b97a7;
-	--accent: #79b4ee;
-	--accent-2: #ededf0;
-	--plate: #f2f4f7;
-}
-
-/* Contrast: a soft grey page (no glaring white) for the research listing,
-   with the bar, header, News, Career and footer on dark bands. */
-:root[data-theme="contrast"] {
+/* Palette themes, cycled by the moon button after the default black one. */
+/* Ghost White, Cool Gray & Freezing Blue */
+:root[data-theme="ghost"] {
 	color-scheme: light;
-	--bg: #e3e5e9;
-	--raise: #eceef1;
-	--raised: #d9dce1;
-	--rule: #cbcfd6;
-	--ink: #050608;
-	--ink-2: #111317;
-	--muted: #34383f;
-	--accent: #155a96;
-	--accent-2: #050608;
-	--plate: #f1f2f4;
-	--plate-edge: #cbcfd6;
+	--bg: #f8f8ff;
+	--raise: #fbfbff;
+	--raised: #ececf4;
+	--rule: #d9d9e1;
+	--ink: #22242a;
+	--ink-2: #353741;
+	--muted: #6e6f76;
+	--accent: #2a738b;
+	--accent-2: #22242a;
+	--gold: #2a738b;
+	--plate: #fdfdff;
+	--plate-edge: #d9d9e1;
 	--glyph-filter: none;
 }
 
-:root[data-theme="contrast"] :is(.bar, .masthead, #news, #career, .footer) {
+/* Black, White & Lime */
+:root[data-theme="lime"] {
 	color-scheme: dark;
-	--bg: #0b0b0d;
-	--raise: #121215;
-	--raised: #18181c;
-	--rule: #25252b;
-	--ink: #ededf0;
-	--ink-2: #c3c3ca;
-	--muted: #8a8a94;
-	--accent: #79b4ee;
-	--accent-2: #ededf0;
+	--bg: #0a0a0a;
+	--raise: #111111;
+	--raised: #181818;
+	--rule: #262626;
+	--ink: #e0e0e0;
+	--ink-2: #bebebe;
+	--muted: #7b7b7b;
+	--accent: #b8ff3c;
+	--accent-2: #e0e0e0;
+	--gold: #b8ff3c;
+	--plate: #fafafa;
+	--plate-edge: transparent;
 	--glyph-filter: invert(1);
-	color: var(--ink-2);
 }
-
-/* Full-bleed dark bands without leaving the centred column. */
-:root[data-theme="contrast"] :is(.masthead, #news, #career, .footer) {
-	background: var(--bg);
-	box-shadow: 0 0 0 100vmax var(--bg);
-	clip-path: inset(0 -100vmax);
-}
-
-:root[data-theme="contrast"] :is(#news, #career) { padding-bottom: 4rem; border-top-color: transparent; }
-:root[data-theme="contrast"] .footer { margin-top: 0; padding-bottom: 3rem; }
 
 /* ========================================
    Base
@@ -231,8 +212,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 
 .theme-toggle .sun { display: none; }
-:root[data-theme="contrast"] .theme-toggle .sun { display: block; }
-:root[data-theme="contrast"] .theme-toggle .moon { display: none; }
+:root[data-tone="light"] .theme-toggle .sun { display: block; }
+:root[data-tone="light"] .theme-toggle .moon { display: none; }
 
 /* ========================================
    Header band
@@ -362,6 +343,8 @@ html:not(.js) .portrait figcaption { display: none; }
 	line-height: 1.5;
 	color: var(--ink-2);
 }
+
+.lead + .lead { margin-top: 0.9rem; }
 
 .profile-links {
 	display: flex;
@@ -494,6 +477,7 @@ html:not(.js) .portrait figcaption { display: none; }
 
 .pub-title {
 	margin-top: 0.3rem;
+	color: var(--ink);
 	font-family: var(--serif);
 	font-size: 1.0625rem;
 	font-weight: 500;
@@ -513,6 +497,10 @@ html:not(.js) .portrait figcaption { display: none; }
 	font-size: 0.9rem;
 	line-height: 1.5;
 }
+
+/* Titles hold three lines and author lists two, so authors, tags and links line up across a row. */
+.pub:not(.pub--wide) .pub-title { min-height: calc(3 * 1.28em); }
+.pub:not(.pub--wide) .pub-authors { min-height: calc(2 * 1.5em); }
 
 .pub-full {
 	margin-top: 0.2rem;
@@ -942,6 +930,7 @@ html:not(.js) .portrait figcaption { display: none; }
 	.wrap { padding: 0 1rem; }
 	.lead, .statement { font-size: 1rem; }
 	.pubs { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+	.pub:not(.pub--wide) .pub-title, .pub:not(.pub--wide) .pub-authors { min-height: 0; }
 	.news { grid-auto-columns: 80%; gap: 1.25rem; }
 
 	.tabs { margin-bottom: 2rem; }
@@ -1017,10 +1006,9 @@ html:not(.js) .portrait figcaption { display: none; }
 	--gold: #d4af37;
 }
 
-:root[data-theme="contrast"] {
+:root[data-tone="light"] {
 	--cat-gen: #6b2fc0; --cat-mllm: #c41a1a; --cat-rep: #12801e;
 	--cat-pq: #a84a00; --cat-video: #0b5fb3; --cat-other: #454545;
-	--gold: #7a5f00;
 }
 
 :is([data-cat="gen"], .tab[data-thread="gen"]) { --c: var(--cat-gen); }
@@ -1056,4 +1044,3 @@ html:not(.js) .portrait figcaption { display: none; }
 
 /* Section titles in metallic gold. */
 .section-head h2 { color: var(--gold); }
-:root[data-theme="contrast"] :is(#news, #career) .section-head h2 { color: #d4af37; }
