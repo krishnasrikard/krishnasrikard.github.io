@@ -1,11 +1,8 @@
 /* ========================================
-   Themes (the moon button cycles them):
+   Themes (the sun and moon button switches between them):
      dark      Black, blue and gold: near-black zinc, blue links, gold titles (default)
-     ghost     Ghost white, cool gray and freezing blue (light)
-     lime      Black, white and lime
-   ghost and lime are three-colour palettes: the first colour is the page, the
-   second the copy, the third the links, controls and section titles.
-   data-tone="light" marks the light ones. --accent-2 answers a hover,
+     white     White and blue: black text and titles, blue links
+   data-tone="light" marks the white one. --accent-2 answers a hover,
    tap or selection. Research categories keep their matplotlib colours.
    Figures sit on pale plates in every theme.
    ======================================== */
@@ -30,41 +27,23 @@
 	--bar-h: 3.5rem;
 }
 
-/* Palette themes, cycled by the moon button after the default black one. */
-/* Ghost White, Cool Gray & Freezing Blue */
-:root[data-theme="ghost"] {
+/* Light theme, white and blue: pure white so figures sit flush on the page,
+   near-black text and section titles, and blue links as in the default theme */
+:root[data-theme="white"] {
 	color-scheme: light;
-	--bg: #f8f8ff;
-	--raise: #fbfbff;
-	--raised: #ececf4;
-	--rule: #d9d9e1;
-	--ink: #22242a;
-	--ink-2: #353741;
-	--muted: #6e6f76;
-	--accent: #2a738b;
-	--accent-2: #22242a;
-	--gold: #2a738b;
-	--plate: #fdfdff;
-	--plate-edge: #d9d9e1;
+	--bg: #ffffff;
+	--raise: #f7f7f8;
+	--raised: #efeff1;
+	--rule: #e4e4e7;
+	--ink: #111111;
+	--ink-2: #222222;
+	--muted: #666666;
+	--accent: #1f5fae;
+	--accent-2: #111111;
+	--gold: #111111;
+	--plate: #ffffff;
+	--plate-edge: #e4e4e7;
 	--glyph-filter: none;
-}
-
-/* Black, White & Lime */
-:root[data-theme="lime"] {
-	color-scheme: dark;
-	--bg: #0a0a0a;
-	--raise: #111111;
-	--raised: #181818;
-	--rule: #262626;
-	--ink: #e0e0e0;
-	--ink-2: #bebebe;
-	--muted: #7b7b7b;
-	--accent: #b8ff3c;
-	--accent-2: #e0e0e0;
-	--gold: #b8ff3c;
-	--plate: #fafafa;
-	--plate-edge: transparent;
-	--glyph-filter: invert(1);
 }
 
 /* ========================================
@@ -89,6 +68,10 @@ body {
 	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 }
+
+/* Thin grayscale smoothing suits light text on dark. On white, dark text
+   keeps the system's normal smoothing, which draws it slightly heavier. */
+:root[data-tone="light"] body { -webkit-font-smoothing: auto; }
 
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -550,7 +533,6 @@ html:not(.js) .portrait figcaption { display: none; }
 .pub--wide .pub-authors { font-size: 0.975rem; }
 
 .footnote {
-	margin-top: 2.5rem;
 	font-size: 0.875rem;
 	color: var(--muted);
 }
@@ -689,61 +671,27 @@ html:not(.js) .portrait figcaption { display: none; }
 }
 
 .news li {
+	position: relative;
 	scroll-snap-align: start;
-	padding-top: 0.9rem;
-	border-top: 1px solid var(--rule);
+	padding-top: 1.35rem;
 	font-size: 0.95rem;
 	line-height: 1.5;
 }
 
-.news li:first-child { border-top-color: var(--accent); }
-
-.news time {
-	display: block;
-	margin-bottom: 0.4rem;
-	font-size: 0.85rem;
-	font-weight: 700;
-	color: var(--ink);
-	font-variant-numeric: tabular-nums;
-}
-
-/* ========================================
-   Career: a dated strip of milestones, then the experience and
-   education detail beneath it (from design L)
-   ======================================== */
-.timeline {
-	position: relative;
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: 11rem;
-	gap: 1rem;
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
-	scroll-snap-type: x proximity;
-	padding: 0.25rem 0 1rem;
-	scrollbar-width: thin;
-	scrollbar-color: var(--rule) transparent;
-}
-
-.timeline li {
-	position: relative;
-	padding-top: 1.35rem;
-	scroll-snap-align: start;
-}
-
-.timeline li::before {
+/* A line runs through all items, with a dot at the start of each */
+.news li::before {
 	content: '';
 	position: absolute;
 	left: 0;
-	right: -1rem;
+	right: -2rem;
 	top: 0.4rem;
 	height: 1px;
 	background: var(--rule);
 }
 
-.timeline li:last-child::before { right: 0; }
+.news li:last-child::before { right: 0; }
 
-.timeline li::after {
+.news li::after {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -755,27 +703,23 @@ html:not(.js) .portrait figcaption { display: none; }
 	background: var(--bg);
 }
 
-.timeline time {
+.news li:first-child::after {
+	border-color: var(--accent);
+	background: var(--accent);
+}
+
+.news time {
 	display: block;
-	font-size: 0.8125rem;
+	margin-bottom: 0.4rem;
+	font-size: 0.85rem;
 	font-weight: 700;
 	color: var(--ink);
 	font-variant-numeric: tabular-nums;
 }
 
-.timeline li:first-child::after {
-	border-color: var(--accent);
-	background: var(--accent);
-}
-
-.timeline span {
-	display: block;
-	margin-top: 0.15rem;
-	font-size: 0.8125rem;
-	line-height: 1.45;
-	color: var(--muted);
-}
-
+/* ========================================
+   Career: experience and education
+   ======================================== */
 .career {
 	display: grid;
 	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);

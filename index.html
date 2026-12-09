@@ -47,8 +47,8 @@
 	(function () {
 		var root = document.documentElement;
 		root.classList.add('js');
-		var THEMES = ['dark', 'ghost', 'lime'];
-		var LIGHT = ['ghost'];
+		var THEMES = ['dark', 'white'];
+		var LIGHT = ['white'];
 		var pick = 'dark';
 		try {
 			var asked = new URLSearchParams(location.search).get('theme');
@@ -119,6 +119,7 @@
 		<section class="section" id="research">
 			<div class="section-head">
 				<h2>Research</h2>
+				<p class="footnote">(<b>Bold</b>: First Author.&ensp;*: Equal Contribution.)</p>
 			</div>
 
 			<div class="tabs" id="publications" role="tablist" aria-label="Research categories">
@@ -133,7 +134,7 @@
 			<div class="work-panel" id="work-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
 
 			<div class="work-group" data-group>
-			<h3 class="group-title">Preprints &amp; Under Review <span class="n">6</span></h3>
+			<h3 class="group-title">Preprints &amp; Under Review <span class="n">5</span></h3>
 			<div class="pubs">
 				<article class="pub item" data-threads="gen">
 					<div class="pub-body">
@@ -177,38 +178,24 @@
 						<p class="pub-links"><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2606.29162"><img src="images/icons/research_paper.png" alt="">Paper</a></p>
 					</div>
 				</article>
-
-				<article class="pub item" data-threads="pq">
-					<button class="pub-fig" type="button" aria-label="Enlarge figure: Leveraging Compression to Construct Transferable Bitrate Ladders">
-						<img src="images/Leveraging-Compression-Per-Shot-Bitrate-Ladder.png" alt="" loading="lazy">
-					</button>
-					<div class="pub-body">
-						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2512.12952">Leveraging Compression to Construct Transferable Bitrate Ladders</a></h4>
-						<p class="pub-authors"><b>K. S. Durbha</b>, H. Tmar, P. H. Wu, I. Katsavounidis, and A. C. Bovik</p>
-						<p class="pub-links">
-							<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.12952"><img src="images/icons/research_paper.png" alt="">Paper</a>
-							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Leveraging-Compression-to-Construct-Transferable-Bitrate-Ladders"><img src="images/icons/code.png" alt="">Code</a>
-						</p>
-					</div>
-				</article>
 			</div>
 
 			</div>
 
 			<div class="work-group" data-group>
-			<h3 class="group-title">Published <span class="n">4</span></h3>
+			<h3 class="group-title">Published <span class="n">5</span></h3>
 			<div class="pubs">
-				<article class="pub pub--wide item" data-threads="pq" data-featured>
-					<button class="pub-fig" type="button" aria-label="Enlarge figure: Constructing Per-Shot Bitrate Ladders using Visual Information Fidelity">
-						<img src="images/Constructing-Per-Shot-Ladders-using-VIF.png" alt="" loading="lazy">
+				<article class="pub item" data-threads="pq">
+					<button class="pub-fig" type="button" aria-label="Enlarge figure: Leveraging Compression to Construct Transferable Bitrate Ladders">
+						<img src="images/Leveraging-Compression-Per-Shot-Bitrate-Ladder.png" alt="" loading="lazy">
 					</button>
 					<div class="pub-body">
-						<p class="pub-venue">IEEE TIP 2025</p>
-						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695">Constructing Per-Shot Bitrate Ladders using Visual Information Fidelity</a></h4>
-						<p class="pub-authors"><b>K. S. Durbha</b> and A. C. Bovik</p>
+						<p class="pub-venue">IEEE TIP 2026</p>
+						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2512.12952">Leveraging Compression to Construct Transferable Bitrate Ladders</a></h4>
+						<p class="pub-authors"><b>K. S. Durbha</b>, H. Tmar, P. H. Wu, I. Katsavounidis, and A. C. Bovik</p>
 						<p class="pub-links">
-							<a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695"><img src="images/icons/research_paper.png" alt="">Paper</a>
-							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Constructing-Per-Shot-Bitrate-Ladders-using-Visual-Information-Fidelity"><img src="images/icons/code.png" alt="">Code</a>
+							<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.12952"><img src="images/icons/research_paper.png" alt="">Paper</a>
+							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Leveraging-Compression-to-Construct-Transferable-Bitrate-Ladders"><img src="images/icons/code.png" alt="">Code</a>
 						</p>
 					</div>
 				</article>
@@ -224,6 +211,21 @@
 						<p class="pub-links">
 							<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.17240"><img src="images/icons/research_paper.png" alt="">Paper</a>
 							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Perceptual-Classifiers-Detecting-Generative-Images-using-Perceptual-Features"><img src="images/icons/code.png" alt="">Code</a>
+						</p>
+					</div>
+				</article>
+
+				<article class="pub item" data-threads="pq">
+					<button class="pub-fig" type="button" aria-label="Enlarge figure: Constructing Per-Shot Bitrate Ladders using Visual Information Fidelity">
+						<img src="images/Constructing-Per-Shot-Ladders-using-VIF.png" alt="" loading="lazy">
+					</button>
+					<div class="pub-body">
+						<p class="pub-venue">IEEE TIP 2025</p>
+						<h4 class="pub-title"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695">Constructing Per-Shot Bitrate Ladders using Visual Information Fidelity</a></h4>
+						<p class="pub-authors"><b>K. S. Durbha</b> and A. C. Bovik</p>
+						<p class="pub-links">
+							<a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695"><img src="images/icons/research_paper.png" alt="">Paper</a>
+							<a target="_blank" rel="noopener" href="https://github.com/krishnasrikard/Constructing-Per-Shot-Bitrate-Ladders-using-Visual-Information-Fidelity"><img src="images/icons/code.png" alt="">Code</a>
 						</p>
 					</div>
 				</article>
@@ -279,7 +281,6 @@
 				</ul>
 			</div>
 
-			<p class="footnote" data-footnote><b>Bold</b>: First Author.&ensp;*: Equal Contribution.</p>
 			</div>
 		</section>
 
@@ -293,12 +294,13 @@
 				</div>
 			</div>
 			<ol class="news" id="news-strip" tabindex="0" aria-label="News, newest first">
+				<li><time datetime="2026-12">Dec 2026</time>My paper <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.12952">Leveraging Compression to Construct Transferable Bitrate Ladders</a> has been accepted to IEEE Transactions on Image Processing.</li>
 				<li><time datetime="2026-01">Jan 2026</time>Passed my PhD Progress Review.</li>
+				<li><time datetime="2025-10">Oct 2025</time>My paper <a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695">Constructing Per-Shot Bitrate Ladders Using Visual Information Fidelity</a> has been accepted to IEEE Transactions on Image Processing.</li>
 				<li><time datetime="2025-09">Sep 2025</time>Completed my PhD Candidate Evaluation.</li>
-				<li><time datetime="2025-07">Jul 2025</time>My paper <a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11223695">Constructing Per-Shot Bitrate Ladders Using Visual Information Fidelity</a> has been accepted to IEEE Transactions on Image Processing.</li>
 				<li><time datetime="2025-07">Jul 2025</time>My paper <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.17240">Perceptual Classifiers: Detecting Generative Images using Perceptual Features</a> has been accepted to the VQualA Workshop at ICCV 2025.</li>
 				<li><time datetime="2025-05">May 2025</time>Excited to join the MPI Team at Samsung Research America.</li>
-				<li><time datetime="2024-05">May 2024</time>Excited to join the Wireless Team at Skydio.</li>
+				<li><time datetime="2024-05">May 2024</time>Excited to join Skydio as an intern.</li>
 				<li><time datetime="2024-02">Feb 2024</time>My paper <a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/10566405">Bitrate Ladder Construction using Visual Information Fidelity</a> was accepted at PCS 2024.</li>
 				<li><time datetime="2023-12">Dec 2023</time>Presented my work on Bitrate Ladder Construction at Video Quality Experts Group (VQEG) Meeting.</li>
 			</ol>
@@ -308,24 +310,7 @@
 		<section class="section" id="career">
 			<div class="section-head">
 				<h2>Career</h2>
-				<div class="strip-nav" data-strip="career-strip" role="group" aria-label="Scroll career timeline">
-					<button type="button" aria-label="Scroll career timeline left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-					<button type="button" aria-label="Scroll career timeline right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-				</div>
 			</div>
-			<ol class="timeline" id="career-strip" tabindex="0" aria-label="Career timeline, latest first">
-				<li><time datetime="2026-01">Jan 2026</time><span>Ph.D. Progress Review</span></li>
-				<li><time datetime="2025-09">Sep 2025</time><span>Ph.D. Candidate Evaluation</span></li>
-				<li><time datetime="2025-07">Jul 2025</time><span>IEEE TIP and ICCV Workshop Papers Accepted</span></li>
-				<li><time datetime="2025-05">May 2025</time><span>Samsung Research America, MPI Research Intern</span></li>
-				<li><time datetime="2024-05">May 2024</time><span>Skydio, Wireless Systems Intern</span></li>
-				<li><time datetime="2024-02">Feb 2024</time><span>PCS 2024 Paper Accepted</span></li>
-				<li><time datetime="2023-12">Dec 2023</time><span>Presented at VQEG Meeting</span></li>
-				<li><time datetime="2022">2022</time><span>B.Tech. Complete, Ph.D. Begins at UT Austin</span></li>
-				<li><time datetime="2021">Summer 2021</time><span>Oracle, Application Development Intern</span></li>
-				<li><time datetime="2018">2018</time><span>B.Tech. Begins, IIT Hyderabad</span></li>
-			</ol>
-
 			<div class="career">
 				<div>
 					<h3>Experience</h3>
@@ -335,14 +320,14 @@
 						<p class="desc">Built a generative framework for high-resolution 4K image synthesis, scaling state-of-the-art pretrained diffusion models to 4096&times;4096 with structural refinement methods that suppress synthesis artifacts and maximize perceptual quality and spatial consistency. The work is patent pending.</p>
 					</div>
 					<div class="job">
-						<div class="job-head"><h4>Wireless Systems Intern</h4><span class="when">Summer 2024</span></div>
+						<div class="job-head"><h4>Intern</h4><span class="when">Summer 2024</span></div>
 						<p class="org">Skydio</p>
 						<p class="desc">Optimized drone-to-controller video streaming using adaptive streaming protocols and Video Quality Assessment (VQA), curating an empirical dataset and designing multi-tier frame-rate switching driven by visual features and real-time drone telemetry.</p>
 					</div>
 					<div class="job">
-						<div class="job-head"><h4>Application Development Intern</h4><span class="when">Summer 2021</span></div>
+						<div class="job-head"><h4>Intern</h4><span class="when">Summer 2021</span></div>
 						<p class="org">Oracle</p>
-						<p class="desc">Engineered an AI-powered conversational interface using Natural Language Understanding (NLU) for the Oracle Journeys application, integrating it with Oracle HCM Cloud via REST APIs and optimizing intent classification and entity recognition.</p>
+						<p class="desc">Engineered an AI-powered conversational interface using Natural Language Understanding (NLU) for the Oracle Journeys application, integrating it with Oracle's cloud services and optimizing intent classification and entity recognition.</p>
 					</div>
 				</div>
 				<div>

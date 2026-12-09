@@ -3,9 +3,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// --- Theme toggle ---
-	const THEMES = ['dark', 'ghost', 'lime'];
-	const LIGHT = ['ghost'];
-	const NAMES = { dark: "Black, blue and gold", ghost: "Ghost white, cool gray and freezing blue", lime: "Black, white and lime" };
+	const THEMES = ['dark', 'white'];
+	const LIGHT = ['white'];
+	const NAMES = { dark: "Black, blue and gold", white: "White and blue" };
 	const toggle = document.getElementById('theme-toggle');
 	const nextTheme = () => THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length];
 	const label = () => {
@@ -96,7 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	const items = Array.from(panel.querySelectorAll('.item'));
 	const groups = Array.from(panel.querySelectorAll('[data-group]'));
 	const featured = panel.querySelector('[data-featured]');
-	const footnote = panel.querySelector('[data-footnote]');
 
 	const inThread = (item, thread) => thread === 'all' || item.dataset.threads.split(' ').includes(thread);
 
@@ -142,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 		// The journal paper is only featured in the full view.
 		if (featured) featured.classList.toggle('pub--wide', thread === 'all');
-		if (footnote) footnote.hidden = !panel.querySelector('.pub:not([hidden])');
 		if (focus) tab.focus();
 	};
 
@@ -181,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 
 	// --- Edge fades on anything that scrolls sideways ---
-	['publications', 'news-strip', 'career-strip'].forEach(id => {
+	['publications', 'news-strip'].forEach(id => {
 		const el = document.getElementById(id);
 		const sync = () => {
 			const max = el.scrollWidth - el.clientWidth;
